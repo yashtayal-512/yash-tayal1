@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Productivity Dashboard</title>
+    <meta name="description" content="A premium glassmorphism Zen Productivity Dashboard featuring a Pomodoro Focus Timer, tasks list, quick notes, and ambient soundscapes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header class="dashboard-header" id="main-header">
+            <div class="header-left">
+                <h1 id="greeting-title">Good morning, Mindful Creator</h1>
+                <p id="dashboard-date">Thursday, July 9, 2026</p>
+            </div>
+            <div class="header-right">
+                <div class="clock-widget" id="digital-clock">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Grid Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Focus Timer Widget (Pomodoro) -->
+            <section class="glass-card timer-card" id="focus-timer-card">
+                <div class="card-header">
+                    <h2>Focus Timer</h2>
+                    <div class="timer-modes" id="timer-modes-container">
+                        <button class="mode-btn active" id="mode-work" data-duration="1500">Focus</button>
+                        <button class="mode-btn" id="mode-short" data-duration="300">Short Break</button>
+                        <button class="mode-btn" id="mode-long" data-duration="900">Long Break</button>
+                    </div>
+                </div>
+                <div class="timer-display-container">
+                    <div class="progress-circle-wrapper">
+                        <svg class="progress-ring" width="220" height="220">
+                            <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="98" cx="110" cy="110"/>
+                            <circle class="progress-ring-fill" id="timer-progress-ring" stroke="var(--accent-cyan)" stroke-width="8" fill="transparent" r="98" cx="110" cy="110" stroke-dasharray="615.75" stroke-dashoffset="0"/>
+                        </svg>
+                        <div class="timer-text" id="timer-time">25:00</div>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="timer-play-btn">Start</button>
+                    <button class="btn btn-secondary" id="timer-reset-btn">Reset</button>
+                </div>
+            </section>
+
+            <!-- Zen Tasks Widget -->
+            <section class="glass-card tasks-card" id="tasks-manager-card">
+                <div class="card-header">
+                    <h2>Zen Tasks</h2>
+                    <span class="badge" id="task-count-badge">0 Active</span>
+                </div>
+                <div class="tasks-content">
+                    <form class="task-form" id="new-task-form" onsubmit="return false;">
+                        <input type="text" id="task-input" placeholder="Type a task and press enter..." required autocomplete="off">
+                        <button type="submit" class="add-task-btn" id="add-task-submit-btn">+</button>
+                    </form>
+                    <ul class="task-list" id="task-list-items">
+                        <!-- Tasks dynamically populated -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Quick Notes Widget -->
+            <section class="glass-card notes-card" id="quick-notes-card">
+                <div class="card-header">
+                    <h2>Quick Notes</h2>
+                    <span class="status-indicator" id="notes-status-indicator">All changes saved</span>
+                </div>
+                <div class="notes-content">
+                    <textarea id="notes-textarea" placeholder="Start typing here... your notes auto-save in real-time."></textarea>
+                </div>
+            </section>
+
+            <!-- Focus Audio Widget -->
+            <section class="glass-card audio-card" id="focus-audio-card">
+                <div class="card-header">
+                    <h2>Ambient Soundscapes</h2>
+                    <p class="subtitle">Curate your acoustic environment</p>
+                </div>
+                <div class="audio-grid">
+                    <!-- Audio Track 1: Rain -->
+                    <div class="audio-track" id="track-rain">
+                        <div class="track-info">
+                            <span class="track-icon">🌧️</span>
+                            <span class="track-name">Gentle Rain</span>
+                        </div>
+                        <div class="track-controls">
+                            <button class="play-track-btn" id="btn-play-rain">▶</button>
+                            <input type="range" class="volume-slider" id="slider-rain" min="0" max="1" step="0.05" value="0.5">
+                        </div>
+                    </div>
+                    <!-- Audio Track 2: Forest -->
+                    <div class="audio-track" id="track-forest">
+                        <div class="track-info">
+                            <span class="track-icon">🌲</span>
+                            <span class="track-name">Deep Forest</span>
+                        </div>
+                        <div class="track-controls">
+                            <button class="play-track-btn" id="btn-play-forest">▶</button>
+                            <input type="range" class="volume-slider" id="slider-forest" min="0" max="1" step="0.05" value="0.5">
+                        </div>
+                    </div>
+                    <!-- Audio Track 3: White Noise -->
+                    <div class="audio-track" id="track-noise">
+                        <div class="track-info">
+                            <span class="track-icon">🌊</span>
+                            <span class="track-name">Ocean Waves</span>
+                        </div>
+                        <div class="track-controls">
+                            <button class="play-track-btn" id="btn-play-waves">▶</button>
+                            <input type="range" class="volume-slider" id="slider-waves" min="0" max="1" step="0.05" value="0.5">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="dashboard-footer" id="main-footer">
+            <p>Zen Productivity Dashboard &copy; 2026. Made with ❤️ using Java & Vanilla web technologies.</p>
+        </footer>
+    </div>
+
+    <!-- Background Audio Elements -->
+    <audio id="audio-rain" loop src="https://assets.mixkit.co/active_storage/sfx/2526/2526-84.wav"></audio>
+    <audio id="audio-forest" loop src="https://assets.mixkit.co/active_storage/sfx/2436/2436-84.wav"></audio>
+    <audio id="audio-waves" loop src="https://assets.mixkit.co/active_storage/sfx/1188/1188-84.wav"></audio>
+    <audio id="audio-timer-alert" src="https://assets.mixkit.co/active_storage/sfx/911/911-84.wav"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
